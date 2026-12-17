@@ -39,7 +39,7 @@ Um sistema fullstack completo para gerenciamento de tarefas, construído com Nex
 
 ## 🏗️ Arquitetura do Projeto
 
-\`\`\`
+```
 src/
 ├── app/                    # Next.js App Router
 │   ├── api/               # API Routes (Backend)
@@ -53,7 +53,7 @@ src/
 ├── types/                 # Definições de tipos TypeScript
 ├── lib/                   # Utilitários e configurações
 └── scripts/               # Scripts SQL para banco de dados
-\`\`\`
+```
 
 ## 🛠️ Pré-requisitos
 
@@ -64,40 +64,40 @@ src/
 ## ⚙️ Configuração e Instalação
 
 ### 1. Clone o repositório
-\`\`\`bash
-git clone <url-do-repositorio>
+```bash
+git clone https://github.com/Antonio-Nasc/task_management.git
 cd task_management
-\`\`\`
+```
 
 ### 2. Instale as dependências
-\`\`\`bash
+```bash
 npm install
 # ou
 yarn install
-\`\`\`
+```
 
 ### 3. Configure o Supabase
 
 1. Crie um projeto no [Supabase](https://supabase.com)
-2. Execute o script SQL em `scripts/create-tables.sql` no SQL Editor do Supabase
+2. Execute o script SQL em `src/scripts/create-tables.sql` no SQL Editor do Supabase
 3. Obtenha as chaves da API nas configurações do projeto
 
 ### 4. Configure as variáveis de ambiente
 
 Crie um arquivo `.env.local` na raiz do projeto:
 
-\`\`\`env
+```env
 NEXT_PUBLIC_SUPABASE_URL=sua_url_do_supabase
 NEXT_PUBLIC_SUPABASE_ANON_KEY=sua_chave_anonima_do_supabase
-\`\`\`
+```
 
 ### 5. Execute o projeto
 
-\`\`\`bash
+```bash
 npm run dev
 # ou
 yarn dev
-\`\`\`
+```
 
 O projeto estará disponível em `http://localhost:3000`
 

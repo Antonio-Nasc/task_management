@@ -28,3 +28,23 @@ CREATE TRIGGER update_tasks_updated_at
     BEFORE UPDATE ON public.tasks 
     FOR EACH ROW 
     EXECUTE FUNCTION update_updated_at_column();
+
+-- Habilitar Row Level Security: cada usuário só acessa as próprias tarefas
+ALTER TABLE public.tasks ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Usuários leem as próprias tarefas"
+    ON public.tasks FOR SELECT TO authenticated
+    USING ((SELECT auth.uid()) = user_id);
+
+CREATE POLICY "Usuários criam as próprias tarefas"
+    ON public.tasks FOR INSERT TO authenticated
+    WITH CHECK ((SELECT auth.uid()) = user_id);
+
+CREATE POLICY "Usuários atualizam as próprias tarefas"
+    ON public.tasks FOR UPDATE TO authenticated
+    USING ((SELECT auth.uid()) = user_id)
+    WITH CHECK ((SELECT auth.uid()) = user_id);
+
+CREATE POLICY "Usuários excluem as próprias tarefas"
+    ON public.tasks FOR DELETE TO authenticated
+    USING ((SELECT auth.uid()) = user_id);

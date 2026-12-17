@@ -3,8 +3,9 @@ import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs"
 import { cookies } from "next/headers"
 
 // PUT /api/tasks/[id] - Atualizar uma tarefa existente
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const { id } = await params
     const supabase = createRouteHandlerClient({ cookies })
 
     const {
@@ -22,7 +23,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     const { data: existingTask, error: fetchError } = await supabase
       .from("tasks")
       .select("user_id")
-      .eq("id", params.id)
+      .eq("id", id)
       .single()
 
     if (fetchError || !existingTask) {
@@ -41,7 +42,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
         status,
         updated_at: new Date().toISOString(),
       })
-      .eq("id", params.id)
+      .eq("id", id)
       .select()
       .single()
 
@@ -56,8 +57,9 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 }
 
 // DELETE /api/tasks/[id] - Deletar uma tarefa
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const { id } = await params
     const supabase = createRouteHandlerClient({ cookies })
 
     const {
@@ -72,7 +74,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
     const { data: existingTask, error: fetchError } = await supabase
       .from("tasks")
       .select("user_id")
-      .eq("id", params.id)
+      .eq("id", id)
       .single()
 
     if (fetchError || !existingTask) {
@@ -83,7 +85,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
       return NextResponse.json({ error: "Forbidden" }, { status: 403 })
     }
 
-    const { error } = await supabase.from("tasks").delete().eq("id", params.id)
+    const { error } = await supabase.from("tasks").delete().eq("id", id)
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 })
